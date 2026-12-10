@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABI STORE — Order JASTEB, Reseller, PP Grup &amp; Bug WA</title>
+<meta name="description" content="ABI STORE — jasa order JASTEB, reseller JASTEB, jasa PP grup (paid promoted), bug WhatsApp nomor & grup. Pembayaran QRIS, diproses admin.">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="assets/img/logo.jpg">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="bg-layer">
+  <video class="bg-video" id="bgVideo" autoplay muted loop playsinline preload="metadata" src="assets/video/bg.mp4"></video>
+</div>
+<div class="bg-tint"></div>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<!-- ================= AUTH ================= -->
+<section id="authScreen" class="auth-wrap">
+  <div class="auth-card glass">
+    <div class="liquid-blob l1"></div>
+    <div class="liquid-blob l2"></div>
+
+    <div class="auth-brand">
+      <img class="auth-logo" id="authLogo" src="assets/img/logo.jpg" alt="Logo ABI STORE">
+      <h1>ABI STORE</h1>
+      <p id="authTagline">Jasa Order JASTEB • Reseller • PP Grup • Bug WA</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-authtab="login" type="button">Masuk</button>
+      <button class="auth-tab" data-authtab="register" type="button">Buat Akun</button>
+    </div>
+
+    <form id="loginForm" class="auth-form" autocomplete="on">
+      <div class="field">
+        <label for="liEmail">Email</label>
+        <input class="input" id="liEmail" type="email" placeholder="nama@email.com" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="liPass">Password</label>
+        <input class="input" id="liPass" type="password" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <label class="check"><input type="checkbox" id="liRemember" checked> <span>Ingat saya di perangkat ini</span></label>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Masuk ke ABI STORE</button>
+      <div class="auth-alt">Belum punya akun? <b data-authtab="register">Buat akun gratis</b></div>
+    </form>
+
+    <form id="registerForm" class="auth-form hide" autocomplete="on">
+      <div class="field">
+        <label for="rgName">Nama Lengkap</label>
+        <input class="input" id="rgName" type="text" placeholder="Nama lengkap kamu" required>
+      </div>
+      <div class="field">
+        <label for="rgEmail">Email</label>
+        <input class="input" id="rgEmail" type="email" placeholder="nama@email.com" required>
+      </div>
+      <div class="field">
+        <label for="rgPhone">Nomor WhatsApp</label>
+        <input class="input" id="rgPhone" type="tel" placeholder="08xxxxxxxxxx" required>
+      </div>
+      <div class="field">
+        <label for="rgPass">Password</label>
+        <input class="input" id="rgPass" type="password" placeholder="Minimal 6 karakter" minlength="6" required>
+      </div>
+      <div class="field">
+        <label for="rgPass2">Ulangi Password</label>
+        <input class="input" id="rgPass2" type="password" placeholder="Ulangi password" minlength="6" required>
+      </div>
+      <label class="check"><input type="checkbox" id="rgAgree" checked> <span>Saya setuju dengan ketentuan layanan ABI STORE dan Understand pembayaran dilakukan via QRIS.</span></label>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Buat Akun Sekarang</button>
+      <div class="auth-alt">Sudah punya akun? <b data-authtab="login">Masuk di sini</b></div>
+    </form>
+
+    <div class="auth-foot">
+      <div>Admin: <a href="tel:089603532926" style="color:var(--brand-2)">089603532926</a> • <a href="mailto:abdilahabi4567@gmail.com" style="color:var(--brand-2)">abdilahabi4567@gmail.com</a></div>
+      <div>Saluran resmi: <a href="https://whatsapp.com/channel/0029VbDqw7tADTOEE2wbAK1i" target="_blank" rel="noopener" style="color:var(--brand-2)">whatsapp.com/channel/ABI STORE</a></div>
+    </div>
+    <div class="secret-link" id="secretLink" title="">&nbsp;</div>
+  </div>
+</section>
+
+<!-- ================= APP ================= -->
+<div id="appScreen" class="hide">
+  <nav class="topnav">
+    <div class="nav-brand" id="navBrand">
+      <img class="nav-logo" id="navLogo" src="assets/img/logo.jpg" alt="ABI STORE">
+      <div>
+        <div class="nav-title" id="navTitle">ABI STORE</div>
+        <div class="nav-sub" id="navSub">Jasa Digital</div>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <span class="chip" id="statusChip"><span class="dot"></span><span id="statusText">Buka</span></span>
+      <button class="icon-btn" id="bgToggle" title="Mode video"><span id="bgIcon" data-icon="film"></span></button>
+      <button class="icon-btn" id="themeToggle" title="Light / Dark mode">
+        <svg id="themeIcon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn" id="userBtn" title="Akun saya"><span id="userAvatar" data-icon="user"></span></button>
+    </div>
+  </nav>
+
+  <!-- DOCK NAVIGASI BAWAH -->
+  <nav class="nav-tabs" id="navTabs">
+    <div class="nav-pill" id="navPill"></div>
+    <button class="nav-tab active" data-view="home" type="button">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9.5 20v-6h5v6"/></svg> Beranda
+    </button>
+    <button class="nav-tab" data-view="riwayat" type="button">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg> Riwayat
+    </button>
+    <button class="nav-tab" data-view="menu" type="button">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg> Menu
+    </button>
+  </nav>
+
+  <main class="page">
+
+    <!-- ============ BERANDA ============ -->
+    <section id="view-home" class="view active">
+      <div class="bento">
+
+        <div class="b-card hero-main col-8">
+          <div class="row wrap" style="gap:8px;margin-bottom:14px">
+            <span class="badge new" id="heroBadge">Terbuka 08:00 - 24:00</span>
+            <span class="chip"><span data-icon="wallet"></span> QRIS • Konfirmasi via WhatsApp</span>
+          </div>
+          <h1>Belanja jasa digital, <em>bayar QRIS</em>.</h1>
+          <p>Jasa Order JASTEB, Reseller JASTEB, Jasa PP Grup, dan Bug WhatsApp untuk nomor maupun grup. Pilih paket, transfer QRIS, lalu konfirmasi ke admin.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" data-goto="menu"><span data-icon="arrowRight"></span> Lihat Menu &amp; Order</button>
+            <a class="btn btn-wa btn-lg" id="waChannelBtn" href="https://whatsapp.com/channel/0029VbDqw7tADTOEE2wbAK1i" target="_blank" rel="noopener"><span data-icon="broadcast"></span> Saluran ABI STORE</a>
+          </div>
+          <div class="hero-stats" id="heroStats"></div>
+        </div>
+
+        <div class="b-card col-4" style="--c:rgba(34,197,94,.3)">
+          <div class="b-ico"><span data-icon="clock"></span></div>
+          <h3>Jadwal Operasional</h3>
+          <p>Buka <b id="openTimeTxt">08:00</b> sampai <b id="closeTimeTxt">24:00</b> setiap hari. Pesanan di luar jam itu tetap bisa dibuat dan diproses saat toko buka.</p>
+          <div class="prayer-list" id="scheduleBox"></div>
+          <div class="foot">
+            <span class="chip open" id="openChip"><span class="dot"></span><span id="openChipText">Buka sekarang</span></span>
+          </div>
+        </div>
+
+        <div class="col-12" style="margin-top:22px">
+          <div class="sec-head"><h2><span class="bar"></span>Layanan ABI STORE</h2><p>Layanan lengkap ABI STORE, semua via QRIS</p></div>
+        </div>
+
+        <div id="serviceGrid" class="col-12" style="display:contents"></div>
+
+        <div class="b-card col-4" style="--c:rgba(56,189,248,.34)">
+          <div class="row between">
+            <div class="b-ico" style="margin-bottom:10px"><span data-icon="sunrise"></span></div>
+            <span class="chip"><span id="prayerCityTxt">Jakarta</span></span>
+          </div>
+          <h3>Jadwal Sholat</h3>
+          <p>Waktu sholat untuk kota <b id="prayerCityTxt2">Jakarta</b>.</p>
+          <div class="prayer-list" id="prayerList"></div>
+        </div>
+
+        <div class="b-card col-4" style="--c:rgba(245,158,11,.32)">
+          <div class="row between">
+            <div class="b-ico" style="margin-bottom:10px"><span data-icon="tag"></span></div>
+          </div>
+          <h3>Promo &amp; Diskon</h3>
+          <p>Masukkan kode promo di halaman checkout untuk potongan harga.</p>
+          <div class="prayer-list" id="promoList"></div>
+        </div>
+
+        <div class="b-card col-4" style="--c:rgba(124,92,255,.34)">
+          <div class="row between">
+            <div class="b-ico" style="margin-bottom:10px"><span data-icon="book"></span></div>
+            <select class="input" id="surahSelect" style="width:auto;padding:8px 34px 8px 12px;font-size:12.5px"></select>
+          </div>
+          <h3>Al-Qur'an</h3>
+          <p>114 surah lengkap dengan terjemahan bahasa Indonesia.</p>
+          <div class="quran-box" id="quranBox"></div>
+        </div>
+
+        <div class="b-card col-8">
+          <div class="row between" style="margin-bottom:6px">
+            <h3 style="font-size:17.5px;font-weight:800">Pesanan Terbaru Saya</h3>
+            <button class="btn btn-sm" data-goto="riwayat">Lihat semua →</button>
+          </div>
+          <p style="font-size:12.8px;color:var(--muted);line-height:1.6;margin:6px 0 12px">Status pembayaran &amp; proses order kamu.</p>
+          <div id="recentOrders"></div>
+        </div>
+
+        <div class="b-card col-4" style="--c:rgba(47,107,255,.34)">
+          <div class="b-ico"><span data-icon="chat"></span></div>
+          <h3>Hubungi Admin</h3>
+          <p>Konfirmasi pembayaran, kode promo, atau tanya layanan baru.</p>
+          <div class="prayer-list">
+            <a class="prayer-row" id="adminWa" href="#" target="_blank" rel="noopener"><span data-icon="chat"></span><span class="nm">WhatsApp Admin</span><span class="tm">089603532926</span></a>
+            <a class="prayer-row" id="adminMail" href="#"><span data-icon="mail"></span><span class="nm">Email Admin</span><span class="tm" style="font-size:11px">abdilahabi4567@gmail.com</span></a>
+            <a class="prayer-row" id="adminChannel" href="#" target="_blank" rel="noopener"><span data-icon="broadcast"></span><span class="nm">Saluran WhatsApp</span><span class="tm">ABI STORE</span></a>
+          </div>
+          <div class="divider"></div>
+          <div class="small muted" id="announceBox"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ RIWAYAT ============ -->
+    <section id="view-riwayat" class="view">
+      <div class="sec-head"><h2><span class="bar"></span>Riwayat Pesanan</h2><p>Semua order yang pernah kamu buat</p></div>
+      <div class="hist-list" id="historyList"></div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section id="view-menu" class="view">
+      <div class="sec-head"><h2><span class="bar"></span>Menu ABI STORE</h2><p>Pilih paket, isi data, bayar QRIS</p></div>
+      <div class="filter-row" id="filterRow"></div>
+      <div class="prod-grid" id="prodGrid"></div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<div class="modal-back" id="modalBack">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <div class="grow"><h3 id="modalTitle">Judul</h3><p id="modalSub"></p></div>
+      <button class="icon-btn modal-x" id="modalX" type="button"><span data-icon="x"></span></button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="zoom-stage" id="zoomStage">
+  <div class="zoom-canvas" id="zoomCanvas">
+    <img id="zoomImg" src="assets/img/qris.jpg" alt="QRIS ABI STORE">
+  </div>
+  <div class="zoom-bar">
+    <button class="zbtn" id="zoomOut" type="button"><span data-icon="minus"></span></button>
+    <span class="zoom-label" id="zoomLabel">100%</span>
+    <button class="zbtn" id="zoomIn" type="button"><span data-icon="plus"></span></button>
+    <button class="zbtn" id="zoomReset" type="button"><span data-icon="refresh"></span></button>
+    <button class="zbtn" id="zoomClose" type="button"><span data-icon="x"></span></button>
+  </div>
+</div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

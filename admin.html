@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Admin — ABI STORE</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/logo.jpg">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="bg-layer"><video class="bg-video" id="bgVideo" autoplay muted loop playsinline preload="metadata" src="assets/video/bg.mp4"></video></div>
+<div class="bg-tint"></div>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<!-- GATE -->
+<section id="gate" class="auth-wrap">
+  <div class="auth-card glass" style="max-width:420px">
+    <div class="liquid-blob l1"></div><div class="liquid-blob l2"></div>
+    <div class="auth-brand">
+      <img class="auth-logo" src="assets/img/logo.jpg" alt="ABI STORE">
+      <h1>ADMIN PANEL</h1>
+      <p>Area khusus admin ABI STORE</p>
+    </div>
+    <div class="field" style="position:relative;z-index:2">
+      <label>Kode Admin</label>
+      <input class="input" id="gateCode" type="password" placeholder="Masukkan kode admin">
+    </div>
+    <button class="btn btn-primary btn-block btn-lg" id="gateBtn" style="position:relative;z-index:2" type="button">Masuk Panel</button>
+    <div class="auth-foot" style="position:relative;z-index:2"><a href="index.html" style="color:var(--brand-2)">← Kembali ke storefront</a></div>
+  </div>
+</section>
+
+<!-- PANEL -->
+<div id="panel" class="hide">
+  <nav class="topnav">
+    <div class="nav-brand" id="pBrand">
+      <img class="nav-logo" src="assets/img/logo.jpg" alt="ABI STORE">
+      <div><div class="nav-title">ADMIN PANEL</div><div class="nav-sub" id="pSub">ABI STORE</div></div>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeToggle" title="Light / Dark">
+        <svg id="themeIcon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-sm" href="index.html"><span data-icon="store"></span> Storefront</a>
+      <button class="btn btn-sm btn-danger" id="logoutBtn" type="button">Keluar</button>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="admin-grid">
+      <aside class="glass admin-side">
+        <h5>Menu</h5>
+        <button class="ai active" data-tab="dash"><span data-icon="dashboard"></span> Dashboard</button>
+        <button class="ai" data-tab="orders"><span data-icon="receipt"></span> Pesanan <span class="n" id="nOrders">0</span></button>
+        <button class="ai" data-tab="products"><span data-icon="box"></span> Produk <span class="n" id="nProducts">0</span></button>
+        <button class="ai" data-tab="promos"><span data-icon="tag"></span> Promo <span class="n" id="nPromos">0</span></button>
+        <button class="ai" data-tab="customers"><span data-icon="users"></span> Pembeli <span class="n" id="nUsers">0</span></button>
+        <h5>System</h5>
+        <button class="ai" data-tab="database"><span data-icon="database"></span> Database</button>
+        <button class="ai" data-tab="settings"><span data-icon="sliders"></span> Pengaturan</button>
+      </aside>
+
+      <div class="admin-main">
+        <section class="view active" id="view-dash">
+          <div class="sec-head"><h2><span class="bar"></span>Dashboard</h2><p id="dashDate"></p></div>
+          <div class="stat-grid" id="dashStats"></div>
+          <div class="bento bento-sm">
+            <div class="b-card glass w6">
+              <h3>Pesanan Terbaru</h3>
+              <p>Pesanan terakhir yang masuk.</p>
+              <div id="dashOrders" style="margin-top:12px"></div>
+            </div>
+            <div class="b-card glass w6">
+              <h3>Produk Terlaris</h3>
+              <p>Berdasarkan jumlah pesanan.</p>
+              <div id="dashTop" style="margin-top:12px"></div>
+            </div>
+            <div class="b-card glass w6">
+              <h3>Status Toko</h3>
+              <p>Jadwal buka &amp; tutup operasional.</p>
+              <div class="prayer-list" id="dashSchedule" style="margin-top:12px"></div>
+            </div>
+            <div class="b-card glass w6">
+              <h3>Ringkasan Pembayaran</h3>
+              <p>Transfer masuk dan kode promo aktif.</p>
+              <div class="prayer-list" id="dashPromo" style="margin-top:12px"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-orders">
+          <div class="sec-head"><h2><span class="bar"></span>Pesanan</h2><p>Verifikasi pembayaran &amp; ubah status proses</p></div>
+          <div class="row wrap" style="gap:9px;margin-bottom:14px">
+            <input class="input" id="orderSearch" placeholder="Cari kode / nama / layanan..." style="max-width:280px">
+            <select class="input" id="orderFilter" style="max-width:200px">
+              <option value="ALL">Semua status</option>
+              <option value="pending">Menunggu Bayar</option>
+              <option value="paid">Sudah Bayar</option>
+              <option value="proc">Diproses</option>
+              <option value="done">Selesai</option>
+              <option value="rej">Ditolak</option>
+            </select>
+            <button class="btn btn-sm" id="refreshOrders" type="button"><span data-icon="refresh"></span> Muat ulang</button>
+          </div>
+          <div class="glass tbl-wrap"><table class="tbl" id="ordersTable"></table></div>
+        </section>
+
+        <section class="view" id="view-products">
+          <div class="sec-head"><h2><span class="bar"></span>Produk</h2><p>Tambah / ubah / hapus produk ABI STORE</p></div>
+          <button class="btn btn-primary" id="addProduct" type="button" style="margin-bottom:16px"><span data-icon="plus"></span> Tambah Produk Baru</button>
+          <div class="prod-grid" id="adminProducts"></div>
+        </section>
+
+        <section class="view" id="view-promos">
+          <div class="sec-head"><h2><span class="bar"></span>Kode Promo</h2><p>Diskon untuk pelanggan</p></div>
+          <button class="btn btn-primary" id="addPromo" type="button" style="margin-bottom:16px"><span data-icon="plus"></span> Tambah Kode Promo</button>
+          <div class="glass tbl-wrap"><table class="tbl" id="promosTable"></table></div>
+        </section>
+
+        <section class="view" id="view-customers">
+          <div class="sec-head"><h2><span class="bar"></span>Pembeli</h2><p>Database akun terdaftar</p></div>
+          <div class="glass tbl-wrap"><table class="tbl" id="usersTable"></table></div>
+        </section>
+
+        <section class="view" id="view-database">
+          <div class="sec-head"><h2><span class="bar"></span>Database</h2><p>Backup, restore, dan reset data ABI STORE</p></div>
+          <div class="stat-grid" id="dbStats"></div>
+          <div class="bento bento-sm">
+            <div class="b-card glass w6">
+              <h3>Backup Data</h3>
+              <p>Unduh seluruh database (akun, produk, pesanan, promo, pengaturan) sebagai file JSON.</p>
+              <button class="btn btn-primary" id="exportBtn" type="button" style="margin-top:14px"><span data-icon="download"></span> Export Database (JSON)</button>
+            </div>
+            <div class="b-card glass w6">
+              <h3>Restore Data</h3>
+              <p>Impor file JSON backup. Data saat ini akan <b>ditimpa</b> dengan isi file.</p>
+              <input class="input" id="importFile" type="file" accept="application/json" style="margin-top:14px">
+            </div>
+            <div class="b-card glass w6">
+              <h3>Reset ke Default</h3>
+              <p>Menghapus seluruh data lokal dan memuat ulang katalog produk bawaan ABI STORE.</p>
+              <button class="btn btn-danger" id="resetBtn" type="button" style="margin-top:14px"><span data-icon="refresh"></span> Reset Database</button>
+            </div>
+            <div class="b-card glass w6">
+              <h3>Struktur Tabel</h3>
+              <p>Penjelasan isi tiap tabel database.</p>
+              <div class="prayer-list" id="dbSchema" style="margin-top:12px"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="sec-head"><h2><span class="bar"></span>Pengaturan</h2><p>Identitas toko, jadwal, pembayaran &amp; keamanan</p></div>
+          <div class="bento bento-sm">
+            <div class="b-card glass w6">
+              <h3>Identitas Toko</h3>
+              <div class="field"><label>Nama Toko</label><input class="input" id="sStoreName"></div>
+              <div class="field"><label>Tagline</label><input class="input" id="sTagline"></div>
+              <div class="field"><label>Nomor Admin</label><input class="input" id="sAdminPhone"></div>
+              <div class="field"><label>Email Admin</label><input class="input" id="sAdminEmail"></div>
+              <div class="field"><label>Link Saluran WhatsApp</label><input class="input" id="sWaChannel"></div>
+            </div>
+            <div class="b-card glass w6">
+              <h3>Jadwal &amp; Operasional</h3>
+              <div class="row" style="gap:12px">
+                <div class="field grow"><label>Jam Buka</label><input class="input" id="sOpenTime" type="time"></div>
+                <div class="field grow"><label>Jam Tutup</label><input class="input" id="sCloseTime" type="time"></div>
+              </div>
+              <div class="field"><label>Kota untuk Jadwal Sholat</label><input class="input" id="sPrayerCity"></div>
+              <div class="row" style="gap:12px">
+                <div class="field grow"><label>Negara</label><input class="input" id="sPrayerCountry"></div>
+                <div class="field grow"><label>Metode</label>
+                  <select class="input" id="sPrayerMethod">
+                    <option value="20">Indonesia (Kemenag)</option><option value="19">Indonesia (MWI)</option>
+                    <option value="3">Muslim World League</option><option value="4">Umm al-Qura</option>
+                    <option value="5">Egypt</option><option value="2">ISNA</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field"><label>Pengumuman Beranda</label><textarea class="input" id="sAnnouncement"></textarea></div>
+            </div>
+            <div class="b-card glass w6">
+              <h3>Pembayaran QRIS</h3>
+              <div class="field"><label>Nama QRIS</label><input class="input" id="sQrisName"></div>
+              <div class="field"><label>Nomor QRIS</label><input class="input" id="sQrisNumber"></div>
+              <div class="field"><label>Gambar QRIS (URL atau upload)</label>
+                <input class="input" id="sQrisUrl" placeholder="assets/img/qris.jpg atau URL gambar">
+                <input class="input" id="sQrisUpload" type="file" accept="image/*" style="margin-top:8px">
+                <div class="hint">Unggah gambar QRIS baru, atau biarkan untuk memakai gambar bawaan.</div>
+              </div>
+              <img id="qrisPreview" alt="Preview QRIS" style="width:150px;border-radius:14px;background:#fff;padding:8px;margin-top:10px">
+            </div>
+            <div class="b-card glass w6">
+              <h3>Logo &amp; Keamanan</h3>
+              <div class="field"><label>Logo Toko (URL atau upload)</label>
+                <input class="input" id="sLogoUrl" placeholder="assets/img/logo.jpg atau URL gambar">
+                <input class="input" id="sLogoUpload" type="file" accept="image/*" style="margin-top:8px">
+              </div>
+              <div class="field"><label>Kode Admin (login tersembunyi)</label><input class="input" id="sAdminPass"></div>
+              <div class="hint" style="margin-bottom:12px">Kode ini dipakai untuk membuka panel admin. Ganti dari kode bawaan <b>ABI2024</b>.</div>
+              <button class="btn btn-primary btn-block" id="saveSettings" type="button"><span data-icon="save"></span> Simpan Pengaturan</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<div class="modal-back" id="modalBack"><div class="modal wide" id="modalBox">
+  <div class="modal-head"><div class="grow"><h3 id="modalTitle">Judul</h3><p id="modalSub"></p></div>
+  <button class="icon-btn modal-x" id="modalX" type="button"><span data-icon="x"></span></button></div>
+  <div id="modalBody"></div>
+</div></div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
